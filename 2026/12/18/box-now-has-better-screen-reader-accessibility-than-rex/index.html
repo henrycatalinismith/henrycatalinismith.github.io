@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://henry.catalinismith.se/2026/12/18/box-now-has-better-screen-reader-accessibility-than-rex/" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#05181d" media="(prefers-color-scheme: dark)" />
+  <title>
+   Box now has better screen reader accessibility than Rex
+   – Henry Catalini Smith
+  </title>
+  <link rel="stylesheet" href="/style.css" />
+ </head>
+ <body class="page-grid">
+  <header class="[grid-area:header]" id="top">
+   <h1 class="page-heading">Box now has better screen reader accessibility than Rex</h1>
+   <p class="subtitle">2026-12-18</p>
+  </header>
+  <nav aria-label="Breadcrumbs" class="print:hidden [grid-area:breadcrumbs] grid items-center">
+   <ol class="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-1 sm:gap-1.5 font-lilex text-sm text-muted-foreground sm:gap-2.5 min-w-0">
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: -1">
+     <a class="text-link underline body-text" href="/">Henry Catalini Smith</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: 0">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <a class="text-link underline body-text" href="/blog/">Blog</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-0" style="--depth: 1">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <span class="body-text min-w-0 sm:truncate">Box now has better screen reader accessibility than Rex</span>
+    </li>
+   </ol>
+  </nav>
+  <main class="[grid-area:main] min-w-0">
+   <div class="body-text post-body">
+    <p>After a few hours of good honest retrofitting work tonight, my native macOS terminal <a href="/box">Box</a> now delivers screen reader accessibiilty that’s superior to Superlogical’s <a href="https://www.superlogical.com/rex">Rex</a>. I’m proud of this and want to boast about it a little bit.</p>
+    <p>For the sake of a demo, I’ve run the same sequence of user goals in both applications. Those goals are as follows.</p>
+    <ol class="list-decimal pl-8 my-4 space-y-1 [&amp;_ul]:my-1 [&amp;_ol]:my-1">
+     <li>Find out a couple of simple facts by running some commands</li>
+     <li>Invoke a command palette action</li>
+     <li>Click a button in the sidebar</li>
+    </ol>
+    <h2 id="rex" class="section-heading">Rex</h2>
+    <ol class="list-decimal pl-8 my-4 space-y-1 [&amp;_ul]:my-1 [&amp;_ol]:my-1">
+     <li>It’s possible to run the commands in Rex, but the output is not announced by VoiceOver.</li>
+     <li>And it’s possible to open Rex’s command palette, but the combobox implementation is broken in a way that prevents the names of actions from being announced, which makes it impossible to know which one is active.</li>
+     <li>And finally, the sidebar is impossible to interact with at all in VoiceOver. It’s as if it isn’t there. Everything from 00:38 onwards in the video is me tabbing around trying in vain to find a way into the sidebar.</li>
+    </ol>
+    <figure>
+     <video poster="/2026/12/18/rex-poster@1280x772.webp" src="/2026/12/18/rex@1280x772.mp4" title="Rex screen reader demo" controls="" preload="none" playsinline="" class="block max-w-full h-auto border border-(--color-media-frame-border) rounded-md bg-(--color-media-frame-background) shadow-[0_0_0_1px_var(--color-media-frame-inner)_inset,0_12px_30px_var(--color-media-frame-shadow)]">
+     </video>
+    </figure>
+    <h2 id="box" class="section-heading">Box</h2>
+    <ol class="list-decimal pl-8 my-4 space-y-1 [&amp;_ul]:my-1 [&amp;_ol]:my-1">
+     <li>Both the commands and their outputs are announced by VoiceOver.</li>
+     <li>The command palette is a fully working combobox with the activedescendant name announced correctly.</li>
+     <li>VoiceOver can navigate into the sidebar and interact with all elements within.</li>
+    </ol>
+    <figure>
+     <video poster="/2026/12/18/box-poster@1280x772.webp" src="/2026/12/18/box@1280x772.mp4" title="Box screen reader demo" controls="" preload="none" playsinline="" class="block max-w-full h-auto border border-(--color-media-frame-border) rounded-md bg-(--color-media-frame-background) shadow-[0_0_0_1px_var(--color-media-frame-inner)_inset,0_12px_30px_var(--color-media-frame-shadow)]">
+     </video>
+    </figure>
+    <h2 id="what-this-involved" class="section-heading">What this involved</h2>
+    <p>The starting point was just to go through all of Box’s UI and apply the new AccessKit stuff in GPUI v0.3. The focus order needed a little bit of tweaking after that too.</p>
+    <p>A small detail I’m especially proud of is that Box avoids sending keypresses to the terminal when the screen reader focus is elsewhere. Not even the stock Terminal.app in macOS gets that detail right, and I think it’s actually quite important: imagine you have a half-finished command typed in your shell and you stop to check on another tab. Why should a stray <code class="language-plaintext inline-code highlighter-rouge">Enter</code> keypress execute that unfinished command in a UI element that doesn’t even have focus right now?</p>
+    <p>Echoing back the user’s typing and then announcing the output of commands was the tricky part. It needed a bit of output detection code comparing screens across redraws (only when VoiceOver is running). I thought this was especially interesting in the context of a comparison with Rex for two reasons:</p>
+    <ol class="list-decimal pl-8 my-4 space-y-1 [&amp;_ul]:my-1 [&amp;_ol]:my-1">
+     <li>because Rex has a very performance-centric value proposition, with extra emphasis on the elimination of so-called “double parsing”, yet this terminal accessibility work seems to require a willingness to make the performance tradeoff in the opposite direction by adding a third parse step, and</li>
+     <li>because Rex’s long term product strategy is to move beyond the terminal use case into a more general purpose remote computing too. Mitchell has stated for example that the “Rex Server has no concept of a terminal. There’s nothing directly in the Rex Server that has ANY awareness of terminals, ptys, vt streams etc”. So it would seem unlikely for the company to dilute that product vision by making terminal-specific tweaks throughout their stack.</li>
+    </ol>
+    <h2 id="a-potential-niche-for-box" class="section-heading">A potential niche for Box?</h2>
+    <p>Given that Box is based so heavily on Zellij (it is really just a Zellij client at its core), and that Zellij’s accessibility story is effectively nonexistent (100% TUI-based UI), this has all made me wonder if Box might be able to carve out an interesting niche for itself here.</p>
+    <p>There is a lot of hype about Rex right now. It’s one of the most exciting up-and-coming devtools of the last two months of the agentic development hype cycle. But I suspect its design philosophy and business priorities will get in the way of the kind of compromises necessary for it to realise its full potential in terms of accessibility. And Zellij is great but it’s a very pure and typical artefact of TUI culture where accessibility is simply never on the agenda.</p>
+    <h2 id="molerat" class="section-heading">Molerat</h2>
+    <p>So once I got the basics sorted tonight I began experimenting with adding <a href="https://github.com/orhun/molerat">molerat</a> support to Box. Molerat is an accessibility layer for Rust TUIs. It’s from Orhun Parmaksız (a lead maintainer of Ratatui), and its core idea is to give TUIs a way to expose their semantic structure to the accessibility tree that screen readers work with.</p>
+    <p>Here’s a proof of concept where I browse my shell history in <a href="https://atuin.sh">atuin</a> using VoiceOver. Once atuin is running I use the arrow keys to arrow up through my recent commands. Normally that kind of TUI interaction is completely opaque to a screen reader, but in this demo video, the list of commands is announced as an actual list, and as focus moves through the list, the newly focused item is announced intelligibly each time.</p>
+    <figure>
+     <video poster="/2026/12/18/molerat-poster@1280x772.webp" src="/2026/12/18/molerat@1280x772.mp4" title="molerat demo" controls="" preload="none" playsinline="" class="block max-w-full h-auto border border-(--color-media-frame-border) rounded-md bg-(--color-media-frame-background) shadow-[0_0_0_1px_var(--color-media-frame-inner)_inset,0_12px_30px_var(--color-media-frame-shadow)]">
+     </video>
+    </figure>
+    <p>That’s just one program, but imagine if <code class="language-plaintext inline-code highlighter-rouge">lazygit</code> worked in VoiceOver, and Neovim’s telescope plugin, and <code class="language-plaintext inline-code highlighter-rouge">mutt</code>, and so on. What if we could fix it all?</p>
+    <p>Molerat is so experimental that I didn’t just have to tweak Box to make this demo, but also GPUI, Molerat itself, and atuin. The entire terminal-based devtools ecosystem needs to move in order to deliver an accessibility revolution of this magnitude and it would be just about the coolest thing ever to me if Box could be one of the early dominoes in that sequence. I’m going to have a little thing about potential next steps and in the meantime just needed to get this first iteration written down and out of my head.</p>
+   </div>
+  </main>
+  <div class="print:hidden [grid-area:footer] grid items-center">
+   <footer class="flex flex-col gap-2">
+    <ul class="flex flex-col sm:flex-row gap-y-2 gap-x-8">
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="/feed.xml">RSS Feed</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://github.com/henrycatalinismith/">GitHub</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://bsky.app/profile/henry.catalinismith.se">Bluesky</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="mailto:henry@catalinismith.se">henry@catalinismith.se</a>
+     </li>
+    </ul>
+   </footer>
+  </div>
+ </body>
+</html>
