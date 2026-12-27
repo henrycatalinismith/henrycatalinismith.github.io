@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://henry.catalinismith.se/2026/12/21/osc-508-is-my-attempt-to-fix-tui-accessibility/" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#05181d" media="(prefers-color-scheme: dark)" />
+  <title>
+   OSC 508 is my attempt to fix TUI accessibility
+   – Henry Catalini Smith
+  </title>
+  <link rel="stylesheet" href="/style.css" />
+ </head>
+ <body class="page-grid">
+  <header class="[grid-area:header]" id="top">
+   <h1 class="page-heading">OSC 508 is my attempt to fix TUI accessibility</h1>
+   <p class="subtitle">2026-12-21</p>
+  </header>
+  <nav aria-label="Breadcrumbs" class="print:hidden [grid-area:breadcrumbs] grid items-center">
+   <ol class="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-1 sm:gap-1.5 font-lilex text-sm text-muted-foreground sm:gap-2.5 min-w-0">
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: -1">
+     <a class="text-link underline body-text" href="/">Henry Catalini Smith</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: 0">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <a class="text-link underline body-text" href="/blog/">Blog</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-0" style="--depth: 1">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <span class="body-text min-w-0 sm:truncate">OSC 508 is my attempt to fix TUI accessibility</span>
+    </li>
+   </ol>
+  </nav>
+  <main class="[grid-area:main] min-w-0">
+   <div class="body-text post-body">
+    <p>For years now I’ve been hung up on the accessibility problems with terminal user interfaces. Terminal programs draw their UIs as a grid of characters and symbols, and screen readers have no semantic leverage for understanding the structure or content of what’s being displayed. It makes TUIs basically useless to screen reader users and it’s bothered me for a long time because I think it’s such a solvable problem. OSC 508 is my attempt to solve that problem.</p>
+    <p>The “508” in the name is a callout to <a href="https://en.wikipedia.org/wiki/Section_508_Amendment_to_the_Rehabilitation_Act_of_1973">Section 508 of the Rehabilitation Act</a> by the way. If you’re a terminal person you might not have heard of Section 508 but in accessibility circles the number 508 is basically magic. The “OSC” part is part of the naming convention for these kinds of terminal escape sequence protocols. A well known contemporary example is <a href="https://mitchellh.com/writing/program-status-osc7501">OSC 7501</a>. My hope is that the name is recognisable enough to both groups (accessibiility people and terminal people).</p>
+    <p>Here it is in action. The screen recording below shows versions of lazygit and Ghostty that have been patched to support OSC 508. Instead of the usual silence a screen reader user would get from the sequence of interactions in the video, VoiceOver narrates what’s happening in real time. And for the many screen reader users who have some vision, even VoiceOver’s focus highlights follow the TUI’s own internal focus around the UI.</p>
+    <figure>
+     <video poster="/2026/12/21/osc508-poster@1776x1168.webp" src="/2026/12/21/osc508@1776x1168.mp4" title="OSC 508 demo" controls="" preload="none" playsinline="" class="block max-w-full h-auto border border-(--color-media-frame-border) rounded-md bg-(--color-media-frame-background) shadow-[0_0_0_1px_var(--color-media-frame-inner)_inset,0_12px_30px_var(--color-media-frame-shadow)]">
+     </video>
+    </figure>
+    <p>I’m actively working on refining the spec along with some proofs of concept and reference implementations. All the work is completely public on <a href="https://osc508.github.io">osc508.github.io</a>.</p>
+    <p>Outreach to maintainers of terminal emulators and terminal programs about adding support will be an important part of the process later on. I want to get the spec really tight first, and have (for example) working proofs of concept on at least two different operating systems. I’m expecting adoption to be quite an uphill struggle, and to rely heavily on visible demand from screen reader users.</p>
+    <p>By the way, on the OSC 508 site itself I’m not mentioning Mitchell Hashimoto’s Lobsters comment or Orhun Parmaksız and his molerat project, because I don’t want to create a false impression of endorsement. But those are the inspirations behind OSC 508 and I wanted to have this on the record somewhere, so here it goes.</p>
+    <p>Mitchell wrote about this topic on Lobsters back in May 2026.</p>
+    <blockquote class="markdown-blockquote">
+     <p>Second, there are no terminal sequences or initiatives at all for TUIs to communicate AX information to the emulator, so the emulator itself can’t do much more than display a blob of text to AX tooling. We need the equivalent of ARIA-style annotations but for terminal cells, runs, and regions. No such initiative exists.</p>
+     <p><a href="https://lobste.rs/c/awixrd">https://lobste.rs/c/awixrd</a></p>
+    </blockquote>
+    <p>I actually replied, too.</p>
+    <blockquote class="markdown-blockquote">
+     <p>I think very often about this exact unfilled need. It’s something I wish I had more of the necessary skills to work on personally.</p>
+     <p><a href="https://lobste.rs/c/8a88g0">https://lobste.rs/c/8a88g0</a></p>
+    </blockquote>
+    <p>Then a couple of weeks ago in early December, Orhun announced molerat.</p>
+    <blockquote class="markdown-blockquote">
+     <p>I’m excited to announce “molerat” 🐀🧀</p>
+     <p>TUIs can now be used by agents &amp; screen readers!</p>
+     <p>Release post: <a href="https://blog.orhun.dev/introducing-molerat/">https://blog.orhun.dev/introducing-molerat/</a><br />
+      Try it out: <a href="https://github.com/orhun/molerat">https://github.com/orhun/molerat</a><br />
+     </p>
+     <p>#ratatui #terminal #accessibility</p>
+     <p><a href="https://bsky.app/profile/orhun.dev/post/3n4am4q7m7c24">https://bsky.app/profile/orhun.dev/post/3n4am4q7m7c24</a></p>
+    </blockquote>
+    <p>I also replied to that!</p>
+    <blockquote class="markdown-blockquote">
+     <p>I ruminate often about TUIs and the accessibility tree and think this is just about the most exciting new computers thing I’ve seen in absolutely ages. Can’t wait to get some time to sit down and check it out more closely.</p>
+     <p><a href="https://bsky.app/profile/henry.catalinismith.se/post/3n4aprucg722r">https://bsky.app/profile/henry.catalinismith.se/post/3n4aprucg722r</a></p>
+    </blockquote>
+    <p>When I finally got my chance to sit down properly with molerat, I realised Orhun had done about half of Mitchell’s suggestion from the Lobsters comment. It reminded me of my reply to Mitchell and got me thinking. Back in May I was still feeling shitty about AI and trying not to use it, but I’m past that now and have been actively working to rethink my outdated notions of what problems I’m capable of solving. This seemed like a perfect example. I think accessibility specialists shy away from this problem space because TUIs feel so unfamiliar compared to e.g. front end web retrofitting. And from the issue trackers I’ve read, I get the impression that accessibility feels just as unfamiliar to a lot of terminal emulator people. So who knows! Maybe I’m just about the right combination of <a href="/2023/01/14/my-cpwa-experience/">accessibility nerd</a> and <a href="/2026/12/16/lessons-learned-while-building-a-rex-inspired-zellij-client/">terminal nerd</a> to take a swing at this.</p>
+    <p>Molerat and OSC 508 share the core idea that the TUI generates an accessibility tree representing its UI. Where they differ is how that tree gets from the TUI into the hands of the screen reader. The molerat way requires the TUI to be running on the same computer as the screen reader driving it. OSC 508 takes the base concept and makes it work remotely and cross-platform. The vision is that a macOS user using VoiceOver should be able to drive a TUI that’s running on a Linux server through an SSH connection.</p>
+    <p>I’m very fascinated by Orhun’s point that screen reader accessibility can also be helpful to make TUIs easier for agents to drive. Once I’m happier with the accessibility side of the spec I think it might be an idea to invest more time into that side of the story. Like if I can come up with some benchmarks showing that OSC 508 support reduces token consumption and increases agentic success rates I expect that could drive a bit of adoption.</p>
+    <p>OSC 508 is by far my most ambitious technical work ever and so far the proofs of concept I’ve come up with suggest very strongly that this idea is viable and that a TUI accessibility solution is finally within reach. I’m ridiculously excited about it!</p>
+    <p>If you’re excited too and want to support the initiative, just spreading the word about it a little would be a big help. I’ve nuked my social media accounts so many times over the years that I don’t have much of a platform any more to get the word out about an idea like this. Some word of mouth would probably help me out a lot.</p>
+    <p><a href="https://bsky.app/profile/henry.catalinismith.se/post/3n56jueszbk2i">https://bsky.app/profile/henry.catalinismith.se/post/3n56jueszbk2i</a></p>
+   </div>
+  </main>
+  <div class="print:hidden [grid-area:footer] grid items-center">
+   <footer class="flex flex-col gap-2">
+    <ul class="flex flex-col sm:flex-row gap-y-2 gap-x-8">
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="/feed.xml">RSS Feed</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://github.com/henrycatalinismith/">GitHub</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://bsky.app/profile/henry.catalinismith.se">Bluesky</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="mailto:henry@catalinismith.se">henry@catalinismith.se</a>
+     </li>
+    </ul>
+   </footer>
+  </div>
+ </body>
+</html>

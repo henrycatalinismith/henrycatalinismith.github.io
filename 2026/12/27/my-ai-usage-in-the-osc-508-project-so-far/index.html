@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://henry.catalinismith.se/2026/12/27/my-ai-usage-in-the-osc-508-project-so-far/" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#05181d" media="(prefers-color-scheme: dark)" />
+  <title>
+   My AI usage in the OSC 508 project so far
+   – Henry Catalini Smith
+  </title>
+  <link rel="stylesheet" href="/style.css" />
+ </head>
+ <body class="page-grid">
+  <header class="[grid-area:header]" id="top">
+   <h1 class="page-heading">My AI usage in the OSC 508 project so far</h1>
+   <p class="subtitle">2026-12-27</p>
+  </header>
+  <nav aria-label="Breadcrumbs" class="print:hidden [grid-area:breadcrumbs] grid items-center">
+   <ol class="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-1 sm:gap-1.5 font-lilex text-sm text-muted-foreground sm:gap-2.5 min-w-0">
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: -1">
+     <a class="text-link underline body-text" href="/">Henry Catalini Smith</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-max" style="--depth: 0">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <a class="text-link underline body-text" href="/blog/">Blog</a>
+    </li>
+    <li class="flex min-w-0 text-[8px] items-center gap-1.5 sm:inline-flex sm:pl-0 pl-[calc(var(--depth)*1.25rem)] min-w-0" style="--depth: 1">
+     <span class="sm:hidden font-mono whitespace-pre self-start" aria-hidden="true">└──</span>
+     <span class="hidden sm:inline font-lilex text-xxs" aria-hidden="true">❯</span>
+     <span class="body-text min-w-0 sm:truncate">My AI usage in the OSC 508 project so far</span>
+    </li>
+   </ol>
+  </nav>
+  <main class="[grid-area:main] min-w-0">
+   <div class="body-text post-body">
+    <p>A week or two ago <a href="/2026/12/21/osc-508-is-my-attempt-to-fix-tui-accessibility/">I was inspired</a> to shoot my shot at fixing the (somewhat notorious) problems with accessibility in terminal user interfaces. The <a href="https://osc508.github.io">OSC 508</a> project was born. The problems with accessibility in the terminal are structural, and the entire terminal ecosystem needs fixing, so this is ambitious stuff. As a result, I decided early that the problem called for me to think big, and to dare to push my boundaries a bit with AI. So I bought my first ever month of Claude Pro to work on OSC 508. Here’s how that’s played out.</p>
+    <p>Let’s first set the scene a little by describing the kinds of tasks that working on OSC 508 actually involves. Far and away the most important and common and time consuming work is screen reader testing: determining the output of input sequence P from program Q in terminal emulator R on operating system S in screen reader T. In second place is creating and tweaking OSC 508 patches for various programs and terminal emulators. Then there’s a fair bit of recording and editing videos, some light webdev, and a bunch of research of various specs and guidelines such as ARIA, WCAG, ECMA-48 and so on.</p>
+    <p>The vast majority of the screen reader testing is automatable and parallelisable. It’s possible to run NVDA, JAWS, Narrator and Orca in virtual machines. You can even get the transcripts of the screen reader announcements out as text. The upshot of this is that given a particular program and a clearly expressed idea of how a specific interaction with that program should sound in each screen reader, the question “Does this program-and-terminal-and-screen-reader combination work right yet?” is possible for an agent to answer independently.</p>
+    <p>QA automation on this scale would be theoretically <em>possible</em> to set up by hand. My estimation is that it would have taken me several months, and that once ready, the maintenance work for it would eat most of my free time thereafter. A key moment in the development of the agent-driven QA workflow I have now was when I stopped letting my own knowledge of what was possible limit my ambitions, and dared to simply <em>ask</em> for my dream fully automated luxury setup. It bloody worked!</p>
+    <p>Then there’s the proof of concept patches. This is a BIG job. In order to really prove the viability of OSC 508 as a concept, truly cross-platform support needs to be demonstrated. That means several terminals, several operating systems, and several programming languages. The scope here could be reasonably described as delusionally ambitious, if the plan was to produce all these patches by hand. I’m an <em>okay</em> software engineer, but I’m not about to magically become a semi-expert developer in five new languages, learn my way around a couple of dozen enormous codebases, and write several thousand lines of patches that may never even land in the upstream projects.</p>
+    <p>So an interesting paradox emerges between the QA automation and these proofs of concept I’ve been putting together. On the one hand, of all the lines of code that have ever had my name in their commit messages, these PoC patches are surely the ones I’ve read the least. And on the other hand, in terms of test executions per line of code, this is by <em>far</em> some of the most carefully tested code I’ve ever created in my entire career.</p>
+    <p>I’m intentionally trying to hold my focus on the actual accessibility aspect of the project rather than indulging my love of getting distracted by fun technical challenges. One way I’ve done that is by having an agent edit together a gigantic hour-long video demo showing different permutations of screen readers, terminal emulators, operating systems and programs. Here’s the latest one at the time of writing.</p>
+    <iframe width="560" height="315" style="max-width: 100%; height: auto; aspect-ratio: 16 / 9" src="https://www.youtube.com/embed/CjojAM1xKI0?si=Wh08rSUetb77wsu1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+    <p>Opening it at a random time and watching for a minute is a great way to go looking for potential accessibility improvements. Another way, though, is to ask an agent to review the transcripts for problems. The first time I did that, 20 were found in moments, and every single one of them was a valid problem worth fixing.</p>
+    <p>Finding a bunch of problems leads to tweaking code in a bunch of different repositories, which in turn leads to another round of automated QA on that code. The process ends up taking on a very distinctive loop shape, with each iteration polishing the accessibility of the solution and capturing a little bit more information about the problem space.</p>
+    <p>And interestingly, while Opus has an encyclopedic knowledge of the ARIA spec and the WCAG guidelines and so on, when it comes to taste, it has the accessibility chops of a backend dev. So having someone at the wheel with a bunch of retrofitting experience and a couple of IAAP exams under their belt seems to be genuinely impactful. Hurray for feeling useful!</p>
+    <p>Many of the upstream projects prohibit AI-generated code contributions, which is a stance I have a lot of respect for. Right now my main goal is to finish exploring the problem space. Later when OSC 508 is more finished, I’ll worry about upstreaming. And in the meantime it’s always an option to offer downloads of patched terminal emulators and programs, which could also be an interesting way to quantify demand.</p>
+    <p>My perspective on what’s possible with this kind of very hands-off workflow has changed significantly. A few months ago I’d have sworn up and down that the only kind of work you can produce if you’re not deeply involved with every line of every diff from day one is slop. Now I think maybe slop might be a more appropriate term for several decades’ worth of human-created terminal user interfaces that are inaccessible to a sizeable minority of the humans who want to use them. And there’s a weird irony in the arrival of agents potentially being an enabling factor in fixing that.</p>
+    <p><img alt="Usage page for the OSC 508 project. Activity: 86 threads done, 1 artifact, 105 files. Tokens: 1.8 billion in total, made up of 1.9 million input, 8.7 million output, 53.7 million cache write and 1.8 billion cache read. The five threads listed are 'Test every PoC in every screen reader' with 6 files, 103.6 million tokens and a 6% share; 'Improve what screen readers say in demos' with 86.1 million and 5%; 'Test OSC 508 with JAWS on Windows' with 9 files, 85.3 million and 5%; 'Add OSC 508 support to opencode' with 68.4 million and 4%; and 'Audit libraries against the OSC 508 spec' with 57.6 million and 3%." src="/2026/12/27/usage@1517x1105.webp" width="1517" height="1105" class="block max-w-full h-auto border border-(--color-media-frame-border) rounded-md bg-(--color-media-frame-background) shadow-[0_0_0_1px_var(--color-media-frame-inner)_inset,0_12px_30px_var(--color-media-frame-shadow)]" /></p>
+   </div>
+  </main>
+  <div class="print:hidden [grid-area:footer] grid items-center">
+   <footer class="flex flex-col gap-2">
+    <ul class="flex flex-col sm:flex-row gap-y-2 gap-x-8">
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="/feed.xml">RSS Feed</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://github.com/henrycatalinismith/">GitHub</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="https://bsky.app/profile/henry.catalinismith.se">Bluesky</a>
+     </li>
+     <li class="relative flex flex-row items-center gap-x-2">
+      <a class="before:absolute before:inset-0 text-xs" href="mailto:henry@catalinismith.se">henry@catalinismith.se</a>
+     </li>
+    </ul>
+   </footer>
+  </div>
+ </body>
+</html>
